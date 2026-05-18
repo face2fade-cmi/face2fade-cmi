@@ -1,0 +1,5 @@
+MONGO_URL="mongodb://localhost:27017"
+DB_NAME="test_database"
+CORS_ORIGINS="*"
+EMERGENT_LLM_KEY=sk-emergent-8C14a3e2d8e57C7Ab8
+ANONYMOUS_TRIAL_LIMIT=3

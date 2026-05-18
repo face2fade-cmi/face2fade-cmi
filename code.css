@@ -1,0 +1,401 @@
+
+Action: {"type": "mcp_tool", "tool_name": "mcp_view_bulk", "tool_arguments": {"paths": ["/app/frontend/src/index.css", "/app/frontend/src/App.css", "/app/backend/.env"]}}
+Observation: ===FILE: /app/frontend/src/index.css
+/app/frontend/src/index.css:
+1|@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap');
+2|
+3|@tailwind base;
+4|@tailwind components;
+5|@tailwind utilities;
+6|
+7|:root {
+8|  --background-primary: #FAF9F6;
+9|  --background-secondary: #FFFFFF;
+10|  --background-tertiary: #F5F5F4;
+11|  --text-primary: #292524;
+12|  --text-secondary: #78716C;
+13|  --text-inverse: #FAF9F6;
+14|  --accent-primary: #C07C66;
+15|  --accent-primary-hover: #A66854;
+16|  --accent-secondary: #8B7355;
+17|  --border-default: #E7E5E4;
+18|  --border-focus: #C07C66;
+19|}
+20|
+21|body {
+22|  margin: 0;
+23|  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+24|  -webkit-font-smoothing: antialiased;
+25|  -moz-osx-font-smoothing: grayscale;
+26|  background-color: var(--background-primary);
+27|  color: var(--text-primary);
+28|}
+29|
+30|.font-serif {
+31|  font-family: 'Cormorant Garamond', Georgia, serif;
+32|}
+33|
+34|.font-sans {
+35|  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+36|}
+37|
+38|@layer base {
+39|  :root {
+40|    --background: 40 20% 98%;
+41|    --foreground: 24 10% 15%;
+42|    --card: 0 0% 100%;
+43|    --card-foreground: 24 10% 15%;
+44|    --popover: 0 0% 100%;
+45|    --popover-foreground: 24 10% 15%;
+46|    --primary: 15 40% 58%;
+47|    --primary-foreground: 40 20% 98%;
+48|    --secondary: 30 20% 96%;
+49|    --secondary-foreground: 24 10% 15%;
+50|    --muted: 30 20% 96%;
+51|    --muted-foreground: 24 6% 45%;
+52|    --accent: 30 20% 96%;
+53|    --accent-foreground: 24 10% 15%;
+54|    --destructive: 0 84% 60%;
+55|    --destructive-foreground: 0 0% 98%;
+56|    --border: 30 10% 90%;
+57|    --input: 30 10% 90%;
+58|    --ring: 15 40% 58%;
+59|    --radius: 0.75rem;
+60|  }
+61|}
+62|
+63|@layer base {
+64|  * {
+65|    @apply border-border;
+66|  }
+67|  body {
+68|    @apply bg-background text-foreground;
+69|  }
+70|}
+71|
+72|/* Custom scrollbar */
+73|::-webkit-scrollbar {
+74|  width: 8px;
+75|}
+76|
+77|::-webkit-scrollbar-track {
+78|  background: var(--background-tertiary);
+79|}
+80|
+81|::-webkit-scrollbar-thumb {
+82|  background: var(--border-default);
+83|  border-radius: 4px;
+84|}
+85|
+86|::-webkit-scrollbar-thumb:hover {
+87|  background: var(--accent-secondary);
+88|}
+89|
+90|/* Animations */
+91|@keyframes fadeInUp {
+92|  from {
+93|    opacity: 0;
+94|    transform: translateY(20px);
+95|  }
+96|  to {
+97|    opacity: 1;
+98|    transform: translateY(0);
+99|  }
+100|}
+101|
+102|@keyframes pulse-glow {
+103|  0%, 100% {
+104|    box-shadow: 0 0 20px rgba(192, 124, 102, 0.3);
+105|  }
+106|  50% {
+107|    box-shadow: 0 0 40px rgba(192, 124, 102, 0.6);
+108|  }
+109|}
+110|
+111|.animate-fade-in-up {
+112|  animation: fadeInUp 0.6s ease-out forwards;
+113|}
+114|
+115|.animate-pulse-glow {
+116|  animation: pulse-glow 2s ease-in-out infinite;
+117|}
+118|
+119|.stagger-1 { animation-delay: 0.1s; }
+120|.stagger-2 { animation-delay: 0.2s; }
+121|.stagger-3 { animation-delay: 0.3s; }
+122|.stagger-4 { animation-delay: 0.4s; }
+123|.stagger-5 { animation-delay: 0.5s; }
+124|
+125|/* Glass morphism */
+126|.glass {
+127|  backdrop-filter: blur(12px);
+128|  -webkit-backdrop-filter: blur(12px);
+129|  background: rgba(255, 255, 255, 0.7);
+130|}
+131|
+132|/* Upload zone styles */
+133|.upload-zone {
+134|  background: linear-gradient(145deg, #f5f5f4, #fafaf9);
+135|  box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.05),
+136|              inset -2px -2px 5px rgba(255, 255, 255, 0.8);
+137|}
+138|
+139|.upload-zone:hover {
+140|  box-shadow: inset 3px 3px 7px rgba(0, 0, 0, 0.08),
+141|              inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+142|}
+143|
+144|/* Card hover effect */
+145|.card-hover {
+146|  transition: all 0.3s ease;
+147|}
+148|
+149|.card-hover:hover {
+150|  transform: translateY(-2px);
+151|  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+152|}
+153|
+154|@layer base {
+155|  [data-debug-wrapper="true"] {
+156|    display: contents !important;
+157|  }
+158|}
+159|
+
+===END
+
+===FILE: /app/frontend/src/App.css
+/app/frontend/src/App.css:
+1|/* L'Atelier IA - App Styles */
+2|
+3|/* Hero Section */
+4|.hero-gradient {
+5|  background: linear-gradient(135deg, rgba(250, 249, 246, 0.95) 0%, rgba(250, 249, 246, 0.8) 50%, rgba(250, 249, 246, 0.6) 100%);
+6|}
+7|
+8|/* Upload Zone Neumorphism */
+9|.upload-zone {
+10|  background: linear-gradient(145deg, #f5f5f4, #fafaf9);
+11|  box-shadow: 
+12|    inset 2px 2px 5px rgba(0, 0, 0, 0.05),
+13|    inset -2px -2px 5px rgba(255, 255, 255, 0.8);
+14|  transition: all 0.3s ease;
+15|}
+16|
+17|.upload-zone:hover {
+18|  box-shadow: 
+19|    inset 3px 3px 7px rgba(0, 0, 0, 0.08),
+20|    inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+21|}
+22|
+23|.upload-zone.dragging {
+24|  border-color: #C07C66;
+25|  background: linear-gradient(145deg, #faf5f3, #fff9f7);
+26|}
+27|
+28|/* Card Hover Effects */
+29|.card-hover {
+30|  transition: all 0.3s ease;
+31|}
+32|
+33|.card-hover:hover {
+34|  transform: translateY(-2px);
+35|  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+36|}
+37|
+38|/* Glass Morphism Header */
+39|.glass {
+40|  backdrop-filter: blur(12px);
+41|  -webkit-backdrop-filter: blur(12px);
+42|  background: rgba(255, 255, 255, 0.7);
+43|}
+44|
+45|/* Animations */
+46|@keyframes fadeInUp {
+47|  from {
+48|    opacity: 0;
+49|    transform: translateY(20px);
+50|  }
+51|  to {
+52|    opacity: 1;
+53|    transform: translateY(0);
+54|  }
+55|}
+56|
+57|@keyframes pulseGlow {
+58|  0%, 100% {
+59|    box-shadow: 0 0 20px rgba(192, 124, 102, 0.3);
+60|  }
+61|  50% {
+62|    box-shadow: 0 0 40px rgba(192, 124, 102, 0.6);
+63|  }
+64|}
+65|
+66|@keyframes shimmer {
+67|  0% {
+68|    background-position: -200% 0;
+69|  }
+70|  100% {
+71|    background-position: 200% 0;
+72|  }
+73|}
+74|
+75|.animate-fade-in-up {
+76|  animation: fadeInUp 0.6s ease-out forwards;
+77|  opacity: 0;
+78|}
+79|
+80|.animate-pulse-glow {
+81|  animation: pulseGlow 2s ease-in-out infinite;
+82|}
+83|
+84|.animate-shimmer {
+85|  background: linear-gradient(
+86|    90deg,
+87|    transparent 0%,
+88|    rgba(192, 124, 102, 0.1) 50%,
+89|    transparent 100%
+90|  );
+91|  background-size: 200% 100%;
+92|  animation: shimmer 2s infinite;
+93|}
+94|
+95|/* Stagger Delays */
+96|.stagger-1 { animation-delay: 0.1s; }
+97|.stagger-2 { animation-delay: 0.2s; }
+98|.stagger-3 { animation-delay: 0.3s; }
+99|.stagger-4 { animation-delay: 0.4s; }
+100|.stagger-5 { animation-delay: 0.5s; }
+101|
+102|/* Button Styles */
+103|.btn-primary {
+104|  background-color: #C07C66;
+105|  color: white;
+106|  transition: all 0.3s ease;
+107|}
+108|
+109|.btn-primary:hover {
+110|  background-color: #A66854;
+111|  transform: translateY(-1px);
+112|}
+113|
+114|.btn-secondary {
+115|  background-color: transparent;
+116|  border: 1px solid #E7E5E4;
+117|  color: #292524;
+118|  transition: all 0.3s ease;
+119|}
+120|
+121|.btn-secondary:hover {
+122|  background-color: #F5F5F4;
+123|  border-color: #D6D3D1;
+124|}
+125|
+126|/* Typography */
+127|.heading-xl {
+128|  font-family: 'Cormorant Garamond', Georgia, serif;
+129|  font-weight: 500;
+130|  letter-spacing: -0.02em;
+131|}
+132|
+133|.body-text {
+134|  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+135|  line-height: 1.7;
+136|}
+137|
+138|/* Label styles */
+139|.label-uppercase {
+140|  font-size: 0.75rem;
+141|  font-weight: 600;
+142|  letter-spacing: 0.2em;
+143|  text-transform: uppercase;
+144|  color: #78716C;
+145|}
+146|
+147|/* Results Bento Grid */
+148|.bento-grid {
+149|  display: grid;
+150|  gap: 1.5rem;
+151|}
+152|
+153|@media (min-width: 768px) {
+154|  .bento-grid {
+155|    grid-template-columns: repeat(3, 1fr);
+156|  }
+157|}
+158|
+159|/* Progress Bar Custom */
+160|.progress-custom {
+161|  background-color: #E7E5E4;
+162|  border-radius: 9999px;
+163|  overflow: hidden;
+164|}
+165|
+166|.progress-custom-fill {
+167|  background: linear-gradient(90deg, #C07C66, #A66854);
+168|  height: 100%;
+169|  border-radius: 9999px;
+170|  transition: width 0.3s ease;
+171|}
+172|
+173|/* Image placeholder shimmer */
+174|.image-placeholder {
+175|  background: linear-gradient(
+176|    90deg,
+177|    #f5f5f4 0%,
+178|    #e7e5e4 50%,
+179|    #f5f5f4 100%
+180|  );
+181|  background-size: 200% 100%;
+182|  animation: shimmer 1.5s infinite;
+183|}
+184|
+185|/* Custom scrollbar for history */
+186|.custom-scrollbar::-webkit-scrollbar {
+187|  width: 6px;
+188|}
+189|
+190|.custom-scrollbar::-webkit-scrollbar-track {
+191|  background: transparent;
+192|}
+193|
+194|.custom-scrollbar::-webkit-scrollbar-thumb {
+195|  background: #D6D3D1;
+196|  border-radius: 3px;
+197|}
+198|
+199|.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+200|  background: #A8A29E;
+201|}
+202|
+203|/* Focus states */
+204|.focus-ring:focus {
+205|  outline: none;
+206|  ring: 2px;
+207|  ring-color: #C07C66;
+208|  ring-offset: 2px;
+209|}
+210|
+211|/* Responsive image container */
+212|.aspect-square {
+213|  aspect-ratio: 1 / 1;
+214|}
+215|
+216|/* Loading overlay */
+217|.loading-overlay {
+218|  background: rgba(255, 255, 255, 0.8);
+219|  backdrop-filter: blur(4px);
+220|}
+221|
+
+===END
+
+===FILE: /app/backend/.env
+/app/backend/.env:
+1|MONGO_URL="mongodb://localhost:27017"
+2|DB_NAME="test_database"
+3|CORS_ORIGINS="*"
+4|EMERGENT_LLM_KEY=sk-emergent-8C14a3e2d8e57C7Ab8
+5|ANONYMOUS_TRIAL_LIMIT=3
+
+===END
